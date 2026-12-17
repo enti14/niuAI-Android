@@ -38,7 +38,7 @@ class WidgetLab(private val app: MainActivity) {
         "table" to "Tabelle",
         "weather" to "Wetterkarte"
     )
-    private fun box() = app.column().apply { setPadding(app.dp(12),app.dp(12),app.dp(12),app.dp(12));background=app.bg(app.panel) }
+    private fun box() = app.col().apply { setPadding(app.dp(12),app.dp(12),app.dp(12),app.dp(12));background=app.bg(app.panel) }
     private fun row(s:String, layout:LinearLayout){
         val t=app.txt(s,14f)
         t.setPadding(0,app.dp(6),0,app.dp(6))
@@ -50,7 +50,7 @@ class WidgetLab(private val app: MainActivity) {
     }
     fun open(){
         val view=ScrollView(app)
-        val items=app.column().apply{setPadding(app.dp(12),app.dp(12),app.dp(12),app.dp(12))}
+        val items=app.col().apply{setPadding(app.dp(12),app.dp(12),app.dp(12),app.dp(12))}
         view.addView(items)
         items.addView(app.txt("Interaktive Android-Widgets",19f,app.gold))
         items.addView(app.txt("Alle Widgets werden nativ dargestellt.",12f,app.muted))
@@ -88,7 +88,7 @@ class WidgetLab(private val app: MainActivity) {
 
     private fun show(type:String,title:String){
         val view=ScrollView(app)
-        val holder=app.column().apply{setPadding(app.dp(12),app.dp(12),app.dp(12),app.dp(12))}
+        val holder=app.col().apply{setPadding(app.dp(12),app.dp(12),app.dp(12),app.dp(12))}
         view.addView(holder)
         render(sample(type,title),holder)
         AlertDialog.Builder(app).setTitle(title).setView(view).setPositiveButton("Fertig",null).show()
@@ -215,7 +215,7 @@ class WidgetLab(private val app: MainActivity) {
                     setTextColor(app.white);setHintTextColor(app.muted);textSize=14f
                 }
                 card.addView(search)
-                val results=app.column();card.addView(results)
+                val results=app.col();card.addView(results)
                 fun draw(filter:String){
                     results.removeAllViews()
                     val head=(0 until cols.length()).joinToString("  |  "){cols.optString(it)}
@@ -264,7 +264,7 @@ class WidgetLab(private val app: MainActivity) {
                 val cards=data.optJSONArray("cards")?:JSONArray()
                 var i=0
                 var reveal=false
-                val t=app.btn("Karte antippen")
+                val t=app.btn("Karte antippen") { }
                 fun update(){
                     val obj=cards.optJSONObject(i)
                     t.text=if(obj==null)"Keine Karten"else if(reveal)obj.optString("back")else obj.optString("front")
